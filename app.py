@@ -47,6 +47,9 @@ st.markdown(
     }
     [data-testid="stAppViewContainer"], [data-testid="stSidebar"] {direction: rtl; text-align: right;}
     [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {direction: rtl; text-align: right;}
+    /* פס הגלילה של העמוד בצד ימין (התוכן עצמו נשאר מימין לשמאל) */
+    [data-testid="stMain"] {direction: ltr;}
+    [data-testid="stMain"] > div:first-child {direction: rtl;}
     html, body, [data-testid="stAppViewContainer"] {font-size: 16px;}
     h1, h2, h3 {color: #1F3A5F;}
     .sb-badge {
@@ -262,13 +265,15 @@ def basket_tab():
     st.session_state.setdefault("editor_version", 0)
 
     c_add1, c_add2 = st.columns([3, 1])
-    c_add1.selectbox("הוספה מהמאגר", list(CATALOG_BY_NAME), key="add_name")
+    c_add1.selectbox("הוספה מהמאגר", list(CATALOG_BY_NAME), key="add_name", placeholder="בחרו מוצר מהמאגר")
     c_add2.button("הוספה לסל", on_click=_add_from_catalog)
 
     edited = st.data_editor(
         st.session_state["basket"],
         num_rows="dynamic",
         hide_index=True,
+        # העמודות מוצגות מימין לשמאל: "מוצר" בצד ימין
+        column_order=BASKET_COLUMNS[::-1],
         key=f"basket_editor_{st.session_state['editor_version']}",
         column_config={
             "מוצר": st.column_config.TextColumn("מוצר", required=True, max_chars=defaults.MAX_NAME_LENGTH),

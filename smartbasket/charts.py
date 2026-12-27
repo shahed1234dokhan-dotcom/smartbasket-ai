@@ -38,8 +38,10 @@ def waterfall_figure(result: BasketResult) -> go.Figure:
             totals={"marker": {"color": "#1F3A5F"}},
         )
     )
+    # כיוון קריאה מימין לשמאל: הצעד הראשון (רווח נאיבי) מימין, ציר הערכים מימין
     fig.update_layout(
-        yaxis_title="₪",
+        xaxis={"autorange": "reversed"},
+        yaxis={"title": "₪", "side": "right"},
         showlegend=False,
         margin={"t": 30, "b": 30},
         font={"size": 16},
