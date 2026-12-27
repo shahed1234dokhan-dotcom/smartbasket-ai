@@ -49,7 +49,7 @@
 ## פקודות
 ```bash
 python -m pytest -v          # הרצת כל הבדיקות
-streamlit run app.py         # הממשק (משלב 3)
+streamlit run frontend/app.py  # הממשק (תיקיית frontend/, הלוגיקה ב-backend/)
 ```
 
 ## מבנה

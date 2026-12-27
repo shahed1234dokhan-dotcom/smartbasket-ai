@@ -1,4 +1,4 @@
-"""בדיקות מקצה לקצה של האפליקציה (Streamlit AppTest): מריצים את app.py כמו משתמש.
+"""בדיקות מקצה לקצה של האפליקציה (Streamlit AppTest): מריצים את frontend/app.py כמו משתמש.
 
 הבדיקות לא פותחות דפדפן ולא פונות ל-Neon. ה-DATABASE_URL לא מוגדר בסביבת הבדיקה,
 לכן האפליקציה עובדת במצב מקומי בלבד.
@@ -11,7 +11,7 @@ import pytest
 pytest.importorskip("streamlit.testing.v1")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-APP = str(Path(__file__).resolve().parent.parent / "app.py")
+APP = str(Path(__file__).resolve().parent.parent / "frontend" / "app.py")
 TIMEOUT = 60
 
 

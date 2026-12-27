@@ -1,13 +1,18 @@
 """SmartBasket AI: מסך אחד בעברית (מימין לשמאל).
 
-הרצה:  streamlit run app.py
-כל הנתונים מדומים. החישובים נעשים במנוע (smartbasket/engine.py), לא כאן.
-שמירת תרחישים נעשית ב-Neon (smartbasket/storage.py), והחיבור נלקח מ-.streamlit/secrets.toml.
+הרצה (מתיקיית הפרויקט):  streamlit run frontend/app.py
+כל הנתונים מדומים. החישובים נעשים במנוע (backend/smartbasket/engine.py), לא כאן.
+שמירת תרחישים נעשית ב-Neon (backend/smartbasket/storage.py), והחיבור נלקח מ-.streamlit/secrets.toml.
 """
+import sys
 from datetime import datetime
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
+
+# הלוגיקה נמצאת ב-backend/. מוסיפים אותה לנתיב החיפוש של פייתון לפני הייבוא.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
 from smartbasket import PaymentSettings, art, defaults, money, storage
 from smartbasket.catalog import load_products

@@ -1,10 +1,15 @@
 """דף בדיקה זמני לשלבים 1–2: מאגר המוצרים, המנוע והתרחישים המוכנים.
 
-זה לא הממשק הסופי (app.py ייבנה בשלב 3 לפי העיצוב). הרצה:
-    streamlit run demo_stage2.py
+זה לא הממשק הסופי (frontend/app.py הוא הממשק). הרצה מתיקיית הפרויקט:
+    streamlit run frontend/demo_stage2.py
 """
+import sys
+from pathlib import Path
+
 import pandas as pd
 import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 
 from smartbasket import PaymentSettings, calculate_basket, compare_scenarios, money
 from smartbasket.barcode import ean13_svg

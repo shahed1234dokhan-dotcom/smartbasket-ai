@@ -59,7 +59,7 @@ def _app(monkeypatch):
     from streamlit.testing.v1 import AppTest
 
     monkeypatch.setattr("smartbasket.storage.list_baskets", lambda *a, **k: [])
-    return AppTest.from_file(str(Path(__file__).parent.parent / "app.py"), default_timeout=30).run()
+    return AppTest.from_file(str(Path(__file__).parent.parent / "frontend" / "app.py"), default_timeout=30).run()
 
 
 def test_app_updates_ranking_from_quote(monkeypatch):
